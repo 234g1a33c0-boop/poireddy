@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00bfa6;
+      --accent: #ff7043;   
+      --bg: #121212;      
+      --card-bg: #1e1e1e;
+      --text: #f5f5f5;
+      --shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 2rem 0 1rem 0;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+    header p {
+      margin: 0.5rem 0 0 0;
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+    nav {
+      margin-top: 1rem;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .about-img {
+      flex: 1 1 180px;
+      max-width: 180px;
+      margin-right: 2rem;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,191,166,0.3);
+    }
+    .about-img img {
+      width: 100%;
+      display: block;
+    }
+    .about-text {
+      flex: 2 1 300px;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .skill-card {
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      padding: 1rem 2rem;
+      min-width: 120px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .skill-card:hover {
+      transform: translateY(-5px) scale(1.05);
+      background: var(--accent);
+      color: #fff;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .project-card {
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 8px 32px rgba(0,191,166,0.3);
+    }
+    .project-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: #333;
+    }
+    .project-content {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-title {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin: 0 0 0.5rem 0;
+    }
+    .project-desc {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      color: #ddd;
+    }
+    .project-link {
+      align-self: flex-end;
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+    .project-link:hover {
+      color: var(--primary);
+    }
+    footer {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem 0;
+      margin-top: 2rem;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+    form input, form textarea {
+      background: #2a2a2a;
+      color: #fff;
+      border: 1px solid #444;
+    }
+    form input::placeholder, form textarea::placeholder {
+      color: #aaa;
+    }
+    form button {
+      background: var(--accent);
+    }
+    form button:hover {
+      background: var(--primary);
+    }
+    @media (max-width: 700px) {
+      .about {
+        flex-direction: column;
+        text-align: center;
+      }
+      .about-img {
+        margin: 0 0 1rem 0;
+      }
+      .skills {
+        flex-direction: column;
+        align-items: center;
+      }
+      .container {
+        padding: 0 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sai</h1>
+    <p>Full Stack Developer & UI Enthusiast</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <div class="container">
+    <section id="about" class="about">
+      <div class="about-img">
+        <img src=data:image/jpeg;base64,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" alt="sai">
+      </div>
+      <div class="about-text">
+        <h2 class="section-title">About Me</h2>
+        <p>
+          Hi! I'm Jane, a passionate developer crafting modern web experiences. I love building scalable apps, designing beautiful interfaces, and solving real-world problems with code. Let's create something amazing together!
+        </p>
+      </div>
+    </section>
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills">
+        <div class="skill-card">HTML5</div>
+        <div class="skill-card">CSS3</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">React</div>
+        <div class="skill-card">Node.js</div>
+        <div class="skill-card">MongoDB</div>
+        <div class="skill-card">Git & GitHub</div>
+        <div class="skill-card">UI/UX Design</div>
+      </div>
+    </section>
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects">
+        <div class="project-card">
+          <img class="project-img" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80" alt="Project 1">
+          <div class="project-content">
+            <div>
+              <div class="project-title">Portfolio Website</div>
+              <div class="project-desc">A personal portfolio site built with React and styled-components, featuring responsive design and smooth animations.</div>
+            </div>
+            <a class="project-link" href="#" target="_blank">View Project</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <img class="project-img" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Project 2">
+          <div class="project-content">
+            <div>
+              <div class="project-title">Task Manager App</div>
+              <div class="project-desc">A full-stack MERN app for managing tasks, with authentication, real-time updates, and a clean UI.</div>
+            </div>
+            <a class="project-link" href="#" target="_blank">View Project</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <img class="project-img" src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="Project 3">
+          <div class="project-content">
+            <div>
+              <div class="project-title">Weather Dashboard</div>
+              <div class="project-desc">A responsive dashboard that fetches live weather data using APIs, with charts and location search.</div>
+            </div>
+            <a class="project-link" href="#" target="_blank">View Project</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <form style="background:var(--card-bg);box-shadow:var(--shadow);border-radius:8px;padding:2rem;max-width:500px;margin:0 auto;">
+        <div style="margin-bottom:1rem;">
+          <input type="text" placeholder="Your Name" required style="width:100%;padding:0.7rem;border-radius:4px;border:1px solid #444;">
+        </div>
+        <div style="margin-bottom:1rem;">
+          <input type="email" placeholder="Your Email" required style="width:100%;padding:0.7rem;border-radius:4px;border:1px solid #444;">
+        </div>
+        <div style="margin-bottom:1rem;">
+          <textarea placeholder="Your Message" required style="width:100%;padding:0.7rem;border-radius:4px;border:1px solid #444;min-height:80px;"></textarea>
+        </div>
+        <button type="submit" style="background:var(--accent);color:#fff;padding:0.7rem 2rem;border:none;border-radius:4px;font-weight:700;cursor:pointer;transition:background 0.2s;">Send</button>
+      </form>
+    </section>
+  </div>
+  <footer>
+    &copy; 2024 Jane Doe. All rights reserved.
